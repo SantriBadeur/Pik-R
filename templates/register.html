@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-md mx-auto bg-white p-8 border border-gray-200 rounded-lg shadow-sm">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">Daftar Anggota/Konselor</h2>
+    <form action="{{ url_for('register') }}" method="POST" class="space-y-4">
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Username</label>
+            <input type="text" name="username" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-indigo-500 focus:border-indigo-500">
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Password</label>
+            <input type="password" name="password" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Tanggal Lahir</label>
+            <input type="date" name="birth_date" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+            <p class="text-xs text-gray-500 mt-1">*Sesuai proposal: Usia harus 10-24 tahun.</p>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Daftar Sebagai</label>
+            <select name="role" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+                <option value="anggota_remaja">Anggota Remaja</option>
+                <option value="konselor">Konselor Sebaya</option>
+            </select>
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition font-semibold">
+            Buat Akun
+        </button>
+    </form>
+</div>
+{% endblock %}

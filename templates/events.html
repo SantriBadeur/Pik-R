@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-3xl font-bold text-indigo-800">Daftar Kegiatan PIK-R</h2>
+        
+        {# TOMBOL TAMBAH KHUSUS ADMIN #}
+        {% if session['role'] == 'admin_pikr' %}
+        <button onclick="document.getElementById('modalAddEvent').classList.remove('hidden')" 
+                class="bg-green-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-green-700 transition shadow-md">
+            + Tambah Kegiatan (Admin)
+        </button>
+        {% endif %}
+    </div>
+
+    {# FORM PENULISAN UNTUK KONSELOR (Tampilan Langsung di Halaman) #}
+    {% if session['role'] == 'konselor' %}
+    <div class="mb-10 bg-white p-6 rounded-xl shadow-md border-t-4 border-indigo-600">
+        <h3 class="text-xl font-bold mb-4 text-gray-800 flex items-center">
+            <svg class="w-6 h-6 mr-2 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            Buat Event Baru (Konselor)
+        </h3>
+        <form action="{{ url_for('add_event') }}" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="text" name="title" placeholder="Nama Event" required class="p-2 border rounded-lg w-full focus:ring-2 focus:ring-indigo-500 outline-none">
+            <div class="flex gap-2">
+                <input type="date" name="date" required class="p-2 border rounded-lg w-full text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                <input type="time" name="time" required class="p-2 border rounded-lg w-full text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+            </div>
+            <textarea name="description" placeholder="Penjelasan event..." required class="md:col-span-2 p-2 border rounded-lg h-24 focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+            <button type="submit" class="bg-indigo-600 text-white font-bold py-2 rounded-lg hover:bg-indigo-700 transition shadow-md">Terbitkan Event</button>
+        </form>
+    </div>
+    {% endif %}
+
+    {# GRID DAFTAR EVENT #}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for ev in events %}
+        <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-100 flex flex-col relative">
+            
+            {# TOMBOL HAPUS KHUSUS ADMIN #}
+            {% if session['role'] == 'admin_pikr' %}
+            <a href="{{ url_for('delete_event', event_id=ev.id) }}" 
+               onclick="return confirm('Hapus kegiatan ini?')"
+               class="absolute top-2 right-2 bg-red-100 text-red-600 p-1.5 rounded-lg hover:bg-red-600 hover:text-white transition z-10 shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+            </a>
+            {% endif %}
+
+            <div class="bg-indigo-50 p-4 border-b border-indigo-100">
+                <h3 class="font-bold text-lg text-indigo-900 pr-8">{{ ev.title }}</h3>
+                <p class="text-[11px] text-indigo-600 font-bold uppercase tracking-wider mt-1 flex items-center">
+                    <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    {{ ev.date }} | 
+                    <svg class="w-3 h-3 mx-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    {{ ev.time }}
+                </p>
+            </div>
+            
+            <div class="p-4 flex-grow">
+                <p class="text-gray-600 text-sm leading-relaxed">{{ ev.description }}</p>
+                <div class="mt-4 pt-4 border-t border-gray-50">
+                    <p class="text-xs text-gray-400 font-medium">Pendaftar: <span class="text-indigo-600 font-bold">{{ ev.participants|length }} Orang</span></p>
+                </div>
+            </div>
+
+            <div class="p-4 bg-gray-50">
+                {% if session['role'] == 'anggota_remaja' %}
+                    {% if session['username'] in ev.participants %}
+                        <button disabled class="w-full bg-green-100 text-green-700 font-bold py-2 rounded-lg cursor-not-allowed flex justify-center items-center">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            Sudah Terdaftar
+                        </button>
+                    {% else %}
+                        <a href="{{ url_for('join_event', event_id=ev.id) }}" 
+                           class="block w-full text-center bg-indigo-600 text-white font-bold py-2 rounded-lg hover:bg-indigo-700 transition shadow-sm">
+                            Daftar Sekarang
+                        </a>
+                    {% endif %}
+                {% else %}
+                    <p class="text-[10px] text-center text-gray-400 italic">Hanya anggota remaja yang dapat mendaftar</p>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{# MODAL TAMBAH EVENT KHUSUS ADMIN #}
+<div id="modalAddEvent" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl w-full max-w-md p-6 shadow-2xl">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-bold text-gray-800">Tambah Kegiatan Baru</h3>
+            <button onclick="document.getElementById('modalAddEvent').classList.add('hidden')" class="text-gray-400 hover:text-gray-600">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <form action="{{ url_for('add_event') }}" method="POST" class="space-y-4">
+            <div>
+                <label class="block text-sm font-bold text-gray-700 mb-1">Nama Kegiatan</label>
+                <input type="text" name="title" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-green-500 outline-none">
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">Tanggal</label>
+                    <input type="date" name="date" required class="w-full p-2 border rounded-lg outline-none focus:ring-2 focus:ring-green-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">Waktu</label>
+                    <input type="time" name="time" required class="w-full p-2 border rounded-lg outline-none focus:ring-2 focus:ring-green-500">
+                </div>
+            </div>
+            <div>
+                <label class="block text-sm font-bold text-gray-700 mb-1">Deskripsi Kegiatan</label>
+                <textarea name="description" required class="w-full p-2 border rounded-lg h-24 outline-none focus:ring-2 focus:ring-green-500"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-green-600 text-white py-2 rounded-lg font-bold hover:bg-green-700 transition">
+                Simpan Kegiatan
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

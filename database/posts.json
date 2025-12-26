@@ -1,0 +1,56 @@
+[
+    {
+        "id": 6,
+        "author": "magang",
+        "role": "anggota_remaja",
+        "content": "hihihi lucuu\r\n",
+        "timestamp": "27 Dec 2025, 02:15",
+        "comments": []
+    },
+    {
+        "id": 5,
+        "author": "admin",
+        "role": "admin_pikr",
+        "content": "hahah",
+        "timestamp": "25 Dec 2025, 20:46",
+        "comments": []
+    },
+    {
+        "id": 4,
+        "author": "shanayabrr",
+        "role": "konselor",
+        "content": "woww enak nyaa",
+        "timestamp": "25 Dec 2025, 18:11",
+        "comments": []
+    },
+    {
+        "id": 3,
+        "author": "thoriq",
+        "role": "anggota_remaja",
+        "content": "nyeri otot",
+        "timestamp": "18 Dec 2025, 20:29",
+        "comments": []
+    },
+    {
+        "id": 2,
+        "author": "magang",
+        "role": "konselor",
+        "content": "kenapa kamu",
+        "timestamp": "18 Dec 2025, 18:39",
+        "comments": []
+    },
+    {
+        "id": 1,
+        "author": "shanayabrr",
+        "role": "anggota_remaja",
+        "content": "saya sakit\r\n",
+        "timestamp": "18 Dec 2025, 18:39",
+        "comments": [
+            {
+                "author": "magang",
+                "text": "saya makin stress",
+                "timestamp": "18:39"
+            }
+        ]
+    }
+]

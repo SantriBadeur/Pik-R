@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIK-R Digital - Tazkia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans leading-normal tracking-normal">
+
+    <nav class="bg-indigo-700 p-4 shadow-md sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="{{ url_for('index') }}" class="text-white font-bold text-xl tracking-tight">
+                PIK-R PORTAL
+            </a>
+
+            <div class="flex items-center space-x-6">
+                {% if session.get('user_id') %}
+                    <span class="text-indigo-200 text-sm hidden lg:inline">Halo, {{ session['username'] }}</span>
+                    
+                    <div class="flex items-center space-x-4 text-sm font-medium">
+                        <a href="{{ url_for('dashboard') }}" class="text-white hover:text-indigo-200">Dashboard</a>
+                        
+                        {# MENU KHUSUS ADMIN #}
+                        {% if session['role'] == 'admin_pikr' %}
+                            <a href="{{ url_for('admin_users') }}" class="text-yellow-300 font-bold hover:text-white">Kelola User</a>
+                        {% endif %}
+
+                        {# MENU UNTUK SEMUA USER (KECUALI LOGIKA KHUSUS JIKA INGIN MEMBATASI ADMIN) #}
+                        <a href="{{ url_for('education') }}" class="text-white hover:text-indigo-200">Edukasi</a>
+                        <a href="{{ url_for('events') }}" class="text-white hover:text-indigo-200">Event</a>
+                        <a href="{{ url_for('counseling') }}" class="text-white hover:text-indigo-200">Konseling</a>
+                        <a href="{{ url_for('forum') }}" class="text-white hover:text-indigo-200">Forum Diskusi</a>
+                        
+                        <a href="{{ url_for('logout') }}" class="ml-2 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md text-xs font-bold transition shadow-sm">
+                            Logout
+                        </a>
+                    </div>
+                
+                {% else %}
+                    <div class="space-x-4">
+                        <a href="{{ url_for('login') }}" class="text-white hover:text-indigo-200">Login</a>
+                        <a href="{{ url_for('register') }}" class="bg-white text-indigo-700 px-4 py-2 rounded-md text-sm font-semibold hover:bg-gray-100 transition">Daftar</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto mt-4 px-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="p-4 mb-4 rounded-md fade-in {% if category == 'danger' %}bg-red-100 text-red-700{% else %}bg-green-100 text-green-700{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <main class="container mx-auto py-8 px-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="text-center py-10 text-gray-400 text-sm border-t mt-12">
+        &copy; 2025 Sistem Informasi PIK-R - Sekolah Tinggi Manajemen Informatika dan Komputer Tazkia
+    </footer>
+
+</body>
+</html>

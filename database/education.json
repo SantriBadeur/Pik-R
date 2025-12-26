@@ -1,0 +1,34 @@
+[
+    {
+        "id": 1,
+        "title": "Kesehatan Reproduksi Remaja",
+        "content": "Pentingnya menjaga kesehatan reproduksi sejak dini...",
+        "author": "Konselor Siti",
+        "author_id": 2,
+        "comments": [
+            {
+                "user": "shanayabrr",
+                "text": "Sangat informatif!",
+                "rating": 5
+            },
+            {
+                "user": "vio",
+                "text": "sangatt berwawasan",
+                "rating": 5
+            },
+            {
+                "user": "magang",
+                "text": "menarikk sekalii",
+                "rating": 5
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "title": "hihhi",
+        "content": "hahah",
+        "author": "shanayabrr",
+        "author_id": 1,
+        "comments": []
+    }
+]

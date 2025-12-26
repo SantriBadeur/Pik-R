@@ -1,0 +1,50 @@
+[
+    {
+        "sender": "magang",
+        "receiver": "shanayabrr",
+        "message": "p",
+        "timestamp": "17:18"
+    },
+    {
+        "sender": "shanayabrr",
+        "receiver": "magang",
+        "message": "iyaa kenapa",
+        "timestamp": "17:51"
+    },
+    {
+        "sender": "vio",
+        "receiver": "shanayabrr",
+        "message": "halo",
+        "timestamp": "18:12"
+    },
+    {
+        "sender": "vio",
+        "receiver": "thoriq",
+        "message": "haloo",
+        "timestamp": "18:12"
+    },
+    {
+        "sender": "shanayabrr",
+        "receiver": "magang",
+        "message": "p",
+        "timestamp": "17:26"
+    },
+    {
+        "sender": "magang",
+        "receiver": "thoriq",
+        "message": "haii",
+        "timestamp": "02:15"
+    },
+    {
+        "sender": "magang",
+        "receiver": "shanayabrr",
+        "message": "haii",
+        "timestamp": "02:15"
+    },
+    {
+        "sender": "shanayabrr",
+        "receiver": "magang",
+        "message": "haii",
+        "timestamp": "02:16"
+    }
+]

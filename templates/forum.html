@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto space-y-6 fade-in">
+    <h2 class="text-2xl font-bold text-gray-800">Forum Diskusi Remaja</h2>
+    
+    <div class="bg-white p-4 rounded-lg shadow border border-indigo-100">
+        <form action="{{ url_for('forum') }}" method="POST">
+            <textarea name="content" required placeholder="Apa yang ingin kamu diskusikan hari ini?" 
+                class="w-full border-gray-200 rounded-lg p-3 focus:ring-indigo-500"></textarea>
+            <button type="submit" class="mt-2 bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700">Kirim Postingan</button>
+        </form>
+    </div>
+
+    {% for post in posts %}
+    <div class="bg-white p-6 rounded-lg shadow border border-gray-100 space-y-4">
+        <div class="flex justify-between items-start">
+            <div>
+                <span class="font-bold text-indigo-700">{{ post.author }}</span> 
+                <span class="text-xs bg-gray-100 px-2 py-1 rounded">{{ post.role }}</span>
+                <p class="text-gray-500 text-xs">{{ post.timestamp }}</p>
+            </div>
+
+           {% if session['role'] == 'admin_pikr' %}
+<div class="flex gap-2">
+    <button type="button" 
+            class="p-1 text-blue-600 hover:bg-blue-50 rounded transition btn-edit-post"
+            data-id="{{ post.id }}" 
+            data-content="{{ post.content }}">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+        </svg>
+    </button>
+    
+    <a href="{{ url_for('delete_post', post_id=post.id) }}" 
+       onclick="return confirm('Apakah Anda yakin ingin menghapus postingan ini?')" 
+       class="p-1 text-red-600 hover:bg-red-50 rounded transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+        </svg>
+    </a>
+</div>
+{% endif %}
+        </div>
+
+        <p class="text-gray-800">{{ post.content }}</p>
+        
+        <div class="pl-6 border-l-2 border-gray-100 space-y-3">
+            {% for c in post.comments %}
+            <div class="text-sm bg-gray-50 p-2 rounded">
+                <span class="font-semibold">{{ c.author }}:</span> {{ c.text }}
+            </div>
+            {% endfor %}
+            
+            <form action="{{ url_for('comment', post_id=post.id) }}" method="POST" class="flex gap-2">
+                <input type="text" name="comment" placeholder="Balas..." class="flex-1 text-sm border-gray-200 rounded p-1">
+                <button type="submit" class="text-indigo-600 font-bold text-sm">Kirim</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div id="modalEditPost" class="hidden fixed inset-0 bg-black bg-opacity-50 z-[100] flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl w-full max-w-md p-6 shadow-2xl">
+        <h3 class="text-xl font-bold mb-4 text-indigo-800">Edit Postingan Admin</h3>
+        <form id="formEditPost" method="POST">
+            <textarea name="content" id="editPostContent" required
+                class="w-full border border-gray-300 rounded-lg p-3 h-40 focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+            <div class="flex gap-3 mt-4">
+                <button type="button" onclick="closeEditModal()" 
+                    class="flex-1 bg-gray-100 text-gray-700 py-2 rounded-lg font-semibold hover:bg-gray-200">Batal</button>
+                <button type="submit" 
+                    class="flex-1 bg-indigo-600 text-white py-2 rounded-lg font-semibold hover:bg-indigo-700">Simpan Perubahan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Cari semua tombol edit yang memiliki class 'btn-edit-post'
+    const editButtons = document.querySelectorAll('.btn-edit-post');
+    const modal = document.getElementById('modalEditPost');
+    const form = document.getElementById('formEditPost');
+    const textarea = document.getElementById('editPostContent');
+
+    editButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Ambil data dari atribut data- yang kita buat tadi
+            const id = this.getAttribute('data-id');
+            const content = this.getAttribute('data-content');
+
+            // Masukkan ke dalam form modal
+            form.action = "/edit_post/" + id;
+            textarea.value = content;
+            
+            // Tampilkan modal
+            modal.classList.remove('hidden');
+        });
+    });
+});
+
+function closeEditModal() {
+    document.getElementById('modalEditPost').classList.add('hidden');
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById('modalEditPost');
+    if (event.target == modal) {
+        closeEditModal();
+    }
+}
+</script>
+{% endblock %}
