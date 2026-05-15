@@ -30,5 +30,13 @@
         "author": "shanayabrr",
         "author_id": 1,
         "comments": []
+    },
+    {
+        "id": 3,
+        "title": "apa aja",
+        "content": "123",
+        "author": "shanayabrr",
+        "author_id": 1,
+        "comments": []
     }
 ]

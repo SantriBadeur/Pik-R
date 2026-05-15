@@ -5,48 +5,28 @@
         "member_name": "vio",
         "counselor_name": "shanayabrr",
         "topic": null,
-        "date": "2026-12-27",
-        "time": "12:12",
-        "status": "PENDING"
-    },
-    {
-        "session_id": 4,
-        "member_id": 2,
-        "member_name": "vio",
-        "counselor_name": "shanayabrr",
-        "topic": null,
-        "date": "2027-12-12",
-        "time": "12:12",
-        "status": "PENDING"
-    },
-    {
-        "session_id": 5,
-        "member_id": 2,
-        "member_name": "vio",
-        "counselor_name": "thoriq",
-        "topic": null,
-        "date": "2026-12-12",
+        "date": "2036-02-22",
         "time": "12:12",
         "status": "APPROVED"
     },
     {
         "id": 1,
         "session_id": 1,
-        "member_name": "magang",
-        "counselor_name": "thoriq",
-        "topic": null,
-        "date": "2021-11-11",
-        "time": "11:11",
-        "status": "APPROVED"
+        "member_name": "vio",
+        "counselor_name": "shanayabrr",
+        "topic": "Kesehatan Mental",
+        "date": "2026-12-12",
+        "time": "12:12",
+        "status": "REJECTED"
     },
     {
         "id": 2,
         "session_id": 2,
-        "member_name": "magang",
+        "member_name": "vio",
         "counselor_name": "shanayabrr",
-        "topic": null,
-        "date": "2025-02-22",
-        "time": "22:22",
-        "status": "REJECTED"
+        "topic": "Kesehatan Mental",
+        "date": "2025-12-27",
+        "time": "08:30",
+        "status": "APPROVED"
     }
 ]

@@ -19,6 +19,12 @@
             "username": "magang",
             "password": "123",
             "birth_date": "2005-01-01"
+        },
+        {
+            "id": 3,
+            "username": "rapi",
+            "password": "123",
+            "birth_date": "2006-11-11"
         }
     ],
     "konselor": [
